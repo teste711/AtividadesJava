@@ -1,0 +1,17 @@
+# Compilados
+target/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

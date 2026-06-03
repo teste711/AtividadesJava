@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Clima em ' + ${cidade}">Resultado do Clima</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Clima atual em <span th:text="${cidade}">Cidade</span></h1>
+
+    <!-- dados.current acessa o objeto ClimaAtual dentro de ClimaDados -->
+    <table>
+        <tr>
+            <th>🌡️ Temperatura</th>
+            <td th:text="${dados.current.temperatura + ' °C'}">—</td>
+        </tr>
+        <tr>
+            <th>💨 Velocidade do Vento</th>
+            <td th:text="${dados.current.velocidadeVento + ' km/h'}">—</td>
+        </tr>
+        <tr>
+            <th>☁️ Condição</th>
+            <!-- getDescricaoClima() é chamado via Thymeleaf como propriedade -->
+            <td th:text="${dados.current.descricaoClima}">—</td>
+        </tr>
+        <tr>
+            <th>📍 Coordenadas</th>
+            <td th:text="${dados.latitude + ', ' + dados.longitude}">—</td>
+        </tr>
+        <tr>
+            <th>🕐 Fuso Horário</th>
+            <td th:text="${dados.timezone}">—</td>
+        </tr>
+    </table>
+
+    <div class="nav-links">
+        <a href="/clima">← Nova consulta</a>
+    </div>
+</div>
+
+</body>
+</html>

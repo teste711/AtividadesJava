@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <!-- th:text no <title> para colocar o nome do país dinâmico -->
+    <title th:text="'País: ' + ${pais.name.common}">Resultado</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1 th:text="${pais.name.common}">Nome do País</h1>
+    <p class="subtitulo" th:text="${pais.name.official}">Nome Oficial</p>
+
+    <!-- th:src preenche o atributo src da imagem com a URL da bandeira -->
+    <!-- th:alt preenche o texto alternativo dinamicamente -->
+    <img th:src="${pais.flags.png}"
+         th:alt="'Bandeira de ' + ${pais.name.common}"
+         class="bandeira">
+
+    <table>
+        <tr>
+            <th>Capital</th>
+            <!-- pais.capital é uma List<String>; get(0) pega o primeiro elemento -->
+            <td th:text="${pais.capital != null ? pais.capital[0] : 'N/A'}">—</td>
+        </tr>
+        <tr>
+            <th>Região</th>
+            <td th:text="${pais.region}">—</td>
+        </tr>
+        <tr>
+            <th>Sub-região</th>
+            <td th:text="${pais.subregion}">—</td>
+        </tr>
+        <tr>
+            <th>População</th>
+            <!-- #numbers.formatInteger formata o número com separador de milhar -->
+            <td th:text="${#numbers.formatInteger(pais.population, 0, 'DEFAULT')}">—</td>
+        </tr>
+        <tr>
+            <th>Área (km²)</th>
+            <td th:text="${#numbers.formatDecimal(pais.area, 0, 'DEFAULT', 0, 'DEFAULT')}">—</td>
+        </tr>
+        <tr>
+            <th>Idioma(s)</th>
+            <!-- pais.languages é um Map<String,String>; .values() retorna os nomes dos idiomas -->
+            <td th:text="${pais.languages != null ? pais.languages.values() : 'N/A'}">—</td>
+        </tr>
+    </table>
+
+    <div class="nav-links">
+        <a href="/paises">← Nova busca</a>
+    </div>
+</div>
+
+</body>
+</html>

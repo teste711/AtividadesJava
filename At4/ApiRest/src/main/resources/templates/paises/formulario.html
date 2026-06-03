@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!-- O namespace th: habilita os atributos do Thymeleaf neste arquivo -->
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Buscar País</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🌍 Consulta de Países</h1>
+    <p>Digite o nome do país em inglês (ex: brazil, japan, france)</p>
+
+    <!-- th:action aponta para o endpoint do Controller -->
+    <form action="/paises/resultado" method="get">
+        <input type="text" name="nome" placeholder="Nome do país em inglês" required>
+        <button type="submit">Buscar</button>
+    </form>
+
+    <!-- th:if exibe o bloco apenas se o atributo "erro" existir no Model -->
+    <div class="erro" th:if="${erro}">
+        <!-- th:text insere o valor da variável como texto no elemento -->
+        <p th:text="${erro}"></p>
+    </div>
+
+    <div class="nav-links">
+        <a href="/clima">→ Ir para Consulta de Clima</a>
+    </div>
+</div>
+
+</body>
+</html>

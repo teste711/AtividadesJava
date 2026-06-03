@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Consulta de Clima</title>
+    <link rel="stylesheet" th:href="@{/css/estilo.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🌤️ Consulta de Clima</h1>
+    <p>Selecione uma cidade para ver as condições climáticas atuais</p>
+
+    <form action="/clima/resultado" method="get">
+        <!-- th:each itera sobre a lista "cidades" do Model para popular o <select> -->
+        <select name="cidade" required>
+            <option value="">-- Selecione uma cidade --</option>
+            <option th:each="cidade : ${cidades}"
+                    th:value="${cidade}"
+                    th:text="${cidade}">Cidade</option>
+        </select>
+        <button type="submit">Consultar</button>
+    </form>
+
+    <div class="erro" th:if="${erro}">
+        <p th:text="${erro}"></p>
+    </div>
+
+    <div class="nav-links">
+        <a href="/paises">→ Ir para Consulta de Países</a>
+    </div>
+</div>
+
+</body>
+</html>
